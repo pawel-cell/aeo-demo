@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}AEO Demo{% endblock %}</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0; padding: 0; background: #f7f7f8; color: #1a1a1a; line-height: 1.5;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 24px; }
+  header {
+    background: #1a1a1a; color: #fff; padding: 16px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  header a { color: #fff; text-decoration: none; font-weight: 600; }
+  header .mock { background: #f59e0b; color: #000; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+  header .live { background: #10b981; color: #000; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+  h1 { font-size: 22px; margin: 0 0 16px; }
+  h2 { font-size: 16px; margin: 24px 0 12px; color: #374151; }
+  .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 20px; margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+  th { font-weight: 600; color: #6b7280; font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; }
+  tr:last-child td { border-bottom: none; }
+  form label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 4px; color: #374151; }
+  form input, form select, form textarea {
+    width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 6px;
+    font-size: 14px; font-family: inherit;
+  }
+  button, .btn {
+    display: inline-block; background: #1a1a1a; color: #fff; border: none;
+    padding: 10px 16px; border-radius: 6px; font-size: 14px; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+  }
+  button:hover, .btn:hover { background: #000; }
+  .btn-secondary { background: #fff; color: #1a1a1a; border: 1px solid #d1d5db; }
+  .btn-secondary:hover { background: #f3f4f6; }
+  .muted { color: #6b7280; font-size: 13px; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .pill-green { background: #d1fae5; color: #065f46; }
+  .pill-gray { background: #e5e7eb; color: #374151; }
+  .pill-blue { background: #dbeafe; color: #1e40af; }
+  .bar { height: 8px; background: #e5e7eb; border-radius: 4px; overflow: hidden; margin-top: 4px; }
+  .bar-fill { height: 100%; background: #1a1a1a; }
+  .bar-fill.client { background: #10b981; }
+  details { margin-top: 8px; }
+  details summary { cursor: pointer; color: #6b7280; font-size: 13px; }
+  details pre { background: #f3f4f6; padding: 12px; border-radius: 6px; white-space: pre-wrap; font-size: 13px; margin-top: 8px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .big-stat { font-size: 36px; font-weight: 700; color: #1a1a1a; }
+  .stat-label { font-size: 12px; color: #6b7280; text-transform: uppercase; font-weight: 600; letter-spacing: 0.03em; }
+</style>
+</head>
+<body>
+<header>
+  <a href="/">AEO Demo</a>
+  {% if mock_mode %}<span class="mock">MOCK MODE</span>{% else %}<span class="live">LIVE</span>{% endif %}
+</header>
+<div class="wrap">
+  {% block content %}{% endblock %}
+</div>
+</body>
+</html>

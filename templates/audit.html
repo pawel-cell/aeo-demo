@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<p><a href="/businesses/{{ business.id }}" class="muted">&larr; {{ business.name }}</a></p>
+<h1>Audit results</h1>
+<p class="muted">{{ audit.started_at[:19].replace('T', ' ') }} · {{ audit.status }}</p>
+
+<div class="row">
+  <div class="card">
+    <div class="stat-label">Share of voice</div>
+    <div class="big-stat">{{ "%.1f"|format(audit.sov_pct or 0) }}%</div>
+    <div class="muted">{{ audit.total_mentions }} of {{ audit.total_queries }} queries mentioned {{ business.name }}</div>
+  </div>
+  <div class="card">
+    <div class="stat-label">Coverage</div>
+    <div class="big-stat">{{ audit.total_queries }}</div>
+    <div class="muted">prompts queried against Perplexity{% if mock_mode %} (mock){% endif %}</div>
+  </div>
+</div>
+
+<h2>Share of voice breakdown</h2>
+<div class="card">
+  {% for s in sov_pcts %}
+  <div style="margin-bottom:12px">
+    <div style="display:flex; justify-content:space-between; font-size:14px">
+      <span>
+        {% if s.name == business.name %}<strong>{{ s.name }}</strong> <span class="pill pill-green">you</span>
+        {% else %}{{ s.name }}{% endif %}
+      </span>
+      <span class="muted">{{ s.mentions }} mentions · {{ s.pct }}%</span>
+    </div>
+    <div class="bar"><div class="bar-fill {% if s.name == business.name %}client{% endif %}" style="width: {{ s.pct }}%"></div></div>
+  </div>
+  {% endfor %}
+</div>
+
+<h2>Per-prompt results</h2>
+<div class="card" style="padding:0">
+  <table>
+    <thead>
+      <tr>
+        <th>Intent</th>
+        <th>Prompt</th>
+        <th>You mentioned?</th>
+        <th>Position</th>
+        <th>Competitors</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for q in queries %}
+      <tr>
+        <td><span class="pill pill-blue">{{ q.prompt_intent }}</span></td>
+        <td>
+          {{ q.prompt_text }}
+          <details>
+            <summary>raw response</summary>
+            <pre>{{ q.raw_response }}</pre>
+          </details>
+        </td>
+        <td>
+          {% if q.client_mentioned %}<span class="pill pill-green">yes</span>
+          {% else %}<span class="pill pill-gray">no</span>{% endif %}
+        </td>
+        <td>{% if q.client_position %}#{{ q.client_position }}{% else %}—{% endif %}</td>
+        <td>
+          {% if q.competitors_mentioned %}
+            {% for c in q.competitors_mentioned %}
+              <div style="font-size:13px">#{{ c.position }} {{ c.name }}</div>
+            {% endfor %}
+          {% else %}<span class="muted">none</span>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

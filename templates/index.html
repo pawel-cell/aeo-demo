@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Tracked businesses</h1>
+
+<div class="card">
+  <h2 style="margin-top:0">Add a business</h2>
+  <form method="post" action="/businesses">
+    <div class="row">
+      <div>
+        <label>Business name</label>
+        <input name="name" required placeholder="Tulsa Comfort HVAC">
+      </div>
+      <div>
+        <label>Website</label>
+        <input name="website_url" required placeholder="https://tulsacomfort.com">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>City</label>
+        <input name="city" required placeholder="Tulsa">
+      </div>
+      <div>
+        <label>State</label>
+        <input name="state" required placeholder="OK">
+      </div>
+    </div>
+    <label>Service category</label>
+    <input name="service_category" required placeholder="HVAC">
+    <label>Competitors (comma-separated)</label>
+    <input name="competitors" placeholder="Airco Service, Air Assurance, Bill's Heating">
+    <div style="margin-top:16px">
+      <button type="submit">Add business &amp; generate prompts</button>
+    </div>
+  </form>
+</div>
+
+{% if businesses %}
+<div class="card" style="padding:0">
+  <table>
+    <thead>
+      <tr>
+        <th>Business</th>
+        <th>Category</th>
+        <th>Location</th>
+        <th>Latest SoV</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for b in businesses %}
+      <tr>
+        <td><strong>{{ b.name }}</strong><br><span class="muted">{{ b.website_url }}</span></td>
+        <td>{{ b.service_category }}</td>
+        <td>{{ b.city }}, {{ b.state }}</td>
+        <td>
+          {% if b.last_audit and b.last_audit.sov_pct is not none %}
+            <strong>{{ "%.1f"|format(b.last_audit.sov_pct) }}%</strong>
+          {% else %}
+            <span class="muted">—</span>
+          {% endif %}
+        </td>
+        <td><a class="btn btn-secondary" href="/businesses/{{ b.id }}">Open</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="muted">No businesses yet. Add one above to get started.</p>
+{% endif %}
+{% endblock %}

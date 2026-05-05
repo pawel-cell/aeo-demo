@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<p><a href="/" class="muted">&larr; All businesses</a></p>
+<h1>{{ business.name }}</h1>
+<p class="muted">
+  {{ business.service_category }} · {{ business.city }}, {{ business.state }} ·
+  <a href="{{ business.website_url }}" target="_blank">{{ business.website_url }}</a>
+</p>
+
+<div class="card">
+  <h2 style="margin-top:0">Run an audit</h2>
+  <p class="muted">Queries each prompt against Perplexity{% if mock_mode %} (mocked){% endif %} and computes share-of-voice.</p>
+  <form method="post" action="/businesses/{{ business.id }}/audits">
+    <button type="submit">Run audit now ({{ prompts|length }} prompts)</button>
+  </form>
+</div>
+
+<h2>Prompts ({{ prompts|length }})</h2>
+<div class="card" style="padding:0">
+  <table>
+    <thead><tr><th>Intent</th><th>Prompt</th></tr></thead>
+    <tbody>
+      {% for p in prompts %}
+      <tr>
+        <td><span class="pill pill-blue">{{ p.intent }}</span></td>
+        <td>{{ p.text }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h2>Audit history</h2>
+{% if audits %}
+<div class="card" style="padding:0">
+  <table>
+    <thead>
+      <tr><th>Started</th><th>Status</th><th>Queries</th><th>Mentions</th><th>SoV</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for a in audits %}
+      <tr>
+        <td>{{ a.started_at[:19].replace('T', ' ') }}</td>
+        <td>
+          {% if a.status == 'complete' %}<span class="pill pill-green">complete</span>
+          {% else %}<span class="pill pill-gray">{{ a.status }}</span>{% endif %}
+        </td>
+        <td>{{ a.total_queries }}</td>
+        <td>{{ a.total_mentions }}</td>
+        <td>{% if a.sov_pct is not none %}<strong>{{ "%.1f"|format(a.sov_pct) }}%</strong>{% else %}—{% endif %}</td>
+        <td><a class="btn btn-secondary" href="/audits/{{ a.id }}">View</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="muted">No audits yet. Run the first one above.</p>
+{% endif %}
+{% endblock %}
